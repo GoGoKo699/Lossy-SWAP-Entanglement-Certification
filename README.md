@@ -11,9 +11,15 @@ For even $`n`$ tending to infinity, fixed $`1/3\lt r\lt1`$ and fixed false-posit
 | States protected against false certification | Two-copy shots | Hard example |
 |---|---|---|
 | Every pure state factoring across some cut | $`(1+o(1))\,n\ln(2)\,B^{n/2}`$ | Two pure blocks of equal size, with the cut hidden |
-| All mixtures of such states, even across different cuts | $`\Theta(B^n)`$ | One hidden maximally mixed qubit beside a pure block |
+| All mixtures of such states, even across different cuts | $`(1+o(1))\,c B^n`$ | One hidden maximally mixed qubit beside a pure block |
 
-The [theorem](science/model.md) gives the leading constant in the second row. At 80% retention, adding two qubits multiplies the asymptotic shot count by about 1.18 with purity guaranteed and 1.38 without it.
+For false-positive limit $`\alpha`$ and miss limit $`\beta`$, the [theorem](science/model.md) gives the second constant in terms of standard normal quantiles $`z_p`$.
+
+```math
+c=\left(\frac{z_{1-\alpha}+z_{1-\beta}}{1-B/2}\right)^2.
+```
+
+At 80% retention, adding two qubits multiplies the asymptotic shot count by about 1.18 with purity guaranteed and 1.38 without it.
 
 ## How incomplete shots help
 

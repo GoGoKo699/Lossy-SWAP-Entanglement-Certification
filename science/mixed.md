@@ -68,7 +68,6 @@ Failure means no certificate. Except on the simultaneous error event, continuati
 A(b)\le 1+3u,
 \qquad
 C_{\rho_S}(t)\le\kappa^s+3u.
-\tag{1}
 ```
 
 ### Haar acceptance
@@ -76,7 +75,7 @@ C_{\rho_S}(t)\le\kappa^s+3u.
 For a Haar pure state each nonidentity Pauli expectation has second moment $`1/(2^n+1)`$. Hence
 
 ```math
-\mathbb E_{\rm Haar}[A(b)-1]
+\mathbb E_{\mathrm{Haar}}[A(b)-1]
 =\frac{(1+3b)^n-1}{2^n+1}\le h^n.
 ```
 
@@ -92,11 +91,10 @@ The extra term is at most $`2^{-m}=o(u)`$. The second moment is unchanged since 
 
 ## What the screens imply for a biseparable mixture
 
-Suppose (1) holds. For any nonidentity Pauli string $`P`$ of weight $`w`$, positivity of the terms in $`A(b)-1`$ gives
+Suppose both deterministic screening bounds hold. For any nonidentity Pauli string $`P`$ of weight $`w`$, positivity of the terms in $`A(b)-1`$ gives
 
 ```math
 |\mathrm{Tr}(\rho P)|^2\le 3u b^{-w}.
-\tag{2}
 ```
 
 Set $`L=\min\{m,\lfloor\delta n/(2\log(1/b))\rfloor\}`$. On any subset of size $`s\le L`$, Pauli orthogonality gives
@@ -108,7 +106,7 @@ Set $`L=\min\{m,\lfloor\delta n/(2\log(1/b))\rfloor\}`$. On any subset of size $
 \le 3u b^{-L}.
 ```
 
-The final inequality uses the full weighted sum in (1). For $`L\lt s\le m`$ the constant term of $`C_{\rho_S}(t)`$ gives $`\|\rho_S\|_\infty^2\le\mathrm{Tr}(\rho_S^2)\le\kappa^{L+1}+3u`$. Thus all nonempty smaller sides have largest eigenvalue at most
+The final inequality uses the full weighted sum in the first screening bound. For $`L\lt s\le m`$ the constant term of $`C_{\rho_S}(t)`$ gives $`\|\rho_S\|_\infty^2\le\mathrm{Tr}(\rho_S^2)\le\kappa^{L+1}+3u`$. Thus all nonempty smaller sides have largest eigenvalue at most
 
 ```math
 p_n=\max\left\{
@@ -127,12 +125,11 @@ Average this inequality over a pure-product decomposition of the **same** bisepa
 
 ## A weighted Bessel inequality
 
-Write $`C(x)=\sum_w C_w x^w`$. We need a sharper bound than purity alone supplies. For every fixed positive integer $`K`$, the screens imply
+Write $`C(x)=\sum_w C_w x^w`$. We need a sharper bound than purity alone supplies. For each integer $`1\le K\le n`$, the following bound holds, with convergence for fixed $`K`$ as the register grows.
 
 ```math
 \sum_{w=0}^K 3^{-w} C_w\le 1+\eta_{n,K},
 \qquad \eta_{n,K}\to0 .
-\tag{3}
 ```
 
 To see this, choose independent vectors $`v_i`$ uniformly from the six signed coordinate axes in three dimensions. Denote this auxiliary law by $`\nu`$. With $`\sigma=(X,Y,Z)`$ the Pauli matrices, define
@@ -159,7 +156,7 @@ By the second moments of signed axes,
 =3^{-w/2}\sqrt\rho P\sqrt\rho .
 ```
 
-Consider the Gram matrix $`G_{PR}=\mathbb E_\mu[f_P f_R]`$. Its diagonal is one. Two unequal axes on a common site make the entry zero. Otherwise, on shared sites the square of the coordinate factor has mean one and kills the linear term by sign symmetry. On sites in exactly one support the linear term selects that Pauli with coefficient $`1/\sqrt3`$. Hence a potentially nonzero off-diagonal entry is $`3^{-j/2}\mathrm{Tr}(\rho P R)`$ with $`1\le j=\mathrm{wt}(P R)\le 2K`$. By (2) and the absolute row sums,
+Consider the Gram matrix $`G_{PR}=\mathbb E_\mu[f_P f_R]`$. Its diagonal is one. Two unequal axes on a common site make the entry zero. Otherwise, on shared sites the square of the coordinate factor has mean one and kills the linear term by sign symmetry. On sites in exactly one support the linear term selects that Pauli with coefficient $`1/\sqrt3`$. Hence a potentially nonzero off-diagonal entry is $`3^{-j/2}\mathrm{Tr}(\rho P R)`$ with $`1\le j=\mathrm{wt}(P R)\le 2K`$. Using the single-word bound above and taking absolute row sums gives
 
 ```math
 \|G\|\le1+\eta_{n,K},
@@ -175,9 +172,9 @@ For fixed $`K`$, the polynomial factor in $`\eta_{n,K}`$ is dominated by the exp
 \le\|G\|\,\mathbb E_\mu\|B\|_{\mathrm{HS}}^2 .
 ```
 
-Since $`\|\sqrt\rho P\sqrt\rho\|_{\mathrm{HS}}^2=\mathrm{Tr}(\rho P\rho P)`$, the left side is precisely the sum in (3).
+Since $`\|\sqrt\rho P\sqrt\rho\|_{\mathrm{HS}}^2=\mathrm{Tr}(\rho P\rho P)`$, the left side is precisely the weighted sum claimed at the start of this section.
 
-For $`1\le w\le K`$ we have $`(3t)^w\le3t`$. Subtracting the constant term from (3) therefore gives
+For $`1\le w\le K`$ we have $`(3t)^w\le3t`$. Subtracting the constant term from this weighted inequality therefore gives
 
 ```math
 \sum_{w=1}^K t^w C_w\le3t(1+\eta_{n,K}-C_0).
@@ -198,7 +195,7 @@ For each fixed $`K`$, take the upper limit in $`n`$ and then let $`K`$ grow. Sin
 B_n\longrightarrow (1+3t)/2=\kappa.
 ```
 
-This bound is uniform over the biseparable states satisfying (1).
+This bound is uniform over the biseparable states satisfying both deterministic screening bounds.
 
 ## The decision and its errors
 
@@ -214,7 +211,7 @@ After all screens pass, certify genuine multipartite entanglement exactly when
 Z\gt \sqrt{N\lambda^n}\,B_n+z_{1-\alpha+1/n}.
 ```
 
-Return no certificate if $`N\le0`$ or $`1/n\ge\alpha`$. For a fixed state satisfying (1), $`C(t)\le A(b)\le1+3u`$. The mean and variance of $`Z`$ are
+Return no certificate if $`N\le0`$ or $`1/n\ge\alpha`$. For a fixed state satisfying both deterministic screening bounds, $`C(t)\le A(b)\le1+3u`$. The mean and variance of $`Z`$ are
 
 ```math
 \sqrt{N\lambda^n}\,C(t),
@@ -228,6 +225,6 @@ O\left(\frac{a_3^n}{\sqrt N\,\lambda^{3n/2}}\right)
 =O\big((a_3/\lambda)^n\big).
 ```
 
-For biseparable states satisfying (1) the positive critical quantile and variance at most one bound the certification probability by $`\alpha-1/n+o(1/n)`$. For states violating (1), continuation has probability at most $`2^{-n}`$. Thus the size is at most $`\alpha`$ eventually.
+For biseparable states satisfying both deterministic screening bounds the positive critical quantile and variance at most one bound the certification probability by $`\alpha-1/n+o(1/n)`$. For states violating either deterministic screening bound, continuation has probability at most $`2^{-n}`$. Thus the size is at most $`\alpha`$ eventually.
 
 Under the product of the one-record Haar mean laws the normalized mean $`\mathbb E Y_{[n]}/\lambda^n`$ is $`(1+\kappa^n)/(1+2^{-n})\to1`$. The moment calculation gives $`Z\Rightarrow N(\sqrt c,1)`$. The fixed-state reduction transfers this limit to the single Haar draw, and the probability of losing a certificate at the screens tends to zero. Since the threshold converges to $`\kappa\sqrt c+z_{1-\alpha}`$, the claimed power follows.
