@@ -1,0 +1,19 @@
+# Lossy SWAP entanglement certification
+
+> One fixed source, independent pairs of copies, local SWAP signs with known independent erasures. A purity promise halves the asymptotic shot exponent. Count all attempted pairs.
+
+## Read by question
+
+- [Physical story and Bell example](science/README.md) explains why partial records help.
+- [Theorem, experiment and resources](science/model.md) defines the two error criteria, exact asymptotic constants and costs.
+- [Record identities](science/records.md) derives the Pauli polynomials, masked likelihood and fourth-moment reduction for one reused Haar draw.
+- [Pure null](science/pure.md) gives the scan and hidden balanced-cut converse.
+- [Mixed null](science/mixed.md) bounds all biseparable mixtures using preliminary screens and a weighted Bessel inequality.
+- [Sharp converse](science/isolated.md) derives the power envelope with one fixed hidden mixed site.
+- [Study map](learning/MILESTONES.md) and [bridge](learning/BRIDGE.md) connect the symmetric-subspace review to the proofs.
+- [Finite checks](verification/README.md) gives the commands, numerical tolerances and scope.
+- [Prior work](references/RELATED_WORK.md) and [bibliography](references/references.bib) distinguish imported ingredients and different access models.
+
+## Scope
+
+Use even n tending to infinity, fixed 1/3 < r < 1 and fixed errors strictly between zero and one half. Size is uniform over the named null, power averages over one Haar target drawn once. The hidden location remains fixed across trials. The proof allows exponential classical work. A refusal to certify is inconclusive. The result gives no bound for arbitrary alternative measurements or uniform power for all entangled inputs.
